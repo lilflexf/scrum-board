@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scrum Board – CoC Pulse (Delta Force)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f8;--surf:#fff;--col:#e9edf1;--ink:#17212b;--mute:#5d6b7a;--line:#d5dce3;--acc:#0f5c8c;--must:#b3261e;--should:#a15c00;--could:#2d6a4f;--wont:#6b7280;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161c;--surf:#1a232c;--col:#151d25;--ink:#e8edf2;--mute:#9aa8b6;--line:#2c3945;--acc:#6bb6e8;--must:#ff8a80;--should:#ffb74d;--could:#7fd1a5;--wont:#9ca3af}}
+:root[data-theme="dark"]{--bg:#10161c;--surf:#1a232c;--col:#151d25;--ink:#e8edf2;--mute:#9aa8b6;--line:#2c3945;--acc:#6bb6e8;--must:#ff8a80;--should:#ffb74d;--could:#7fd1a5;--wont:#9ca3af}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 "IBM Plex Sans Thai","Noto Sans Thai",Tahoma,sans-serif}
+header{padding:20px 20px 12px;max-width:1500px;margin:auto}
+h1{font-size:22px;margin:0 0 2px;font-weight:700}
+.sub{color:var(--mute);font-size:13px;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.links a,.links button{font:inherit;font-size:13px;color:var(--acc);background:none;border:1px solid var(--line);padding:5px 12px;border-radius:6px;text-decoration:none;cursor:pointer;margin-left:6px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;font-size:13px;color:var(--mute)}
+.stats b{color:var(--ink);font-weight:600}
+nav{max-width:1500px;margin:0 auto;padding:0 20px;overflow-x:auto;display:flex;gap:4px;border-bottom:1px solid var(--line)}
+nav button{font:inherit;font-size:14px;color:var(--mute);background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--acc)}
+main{max-width:1500px;margin:auto;padding:16px 20px 40px}
+.goal{margin:0 0 14px;font-size:14px}.goal b{font-weight:600}
+.ms{display:inline-block;margin-left:8px;font-size:12px;border:1px solid var(--acc);color:var(--acc);padding:1px 8px;border-radius:20px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.lane{background:var(--col);border-radius:8px;padding:10px;min-height:260px}
+.lane.over{outline:2px dashed var(--acc)}
+.lane h2{font-size:14px;margin:0 0 10px;display:flex;justify-content:space-between;font-weight:600}
+.lane h2 span{color:var(--mute);font-weight:400}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:10px;margin-bottom:8px;cursor:grab;border-left-width:4px}
+.card.dragging{opacity:.45}
+.card[data-t=Must]{border-left-color:var(--must)}.card[data-t=Should]{border-left-color:var(--should)}.card[data-t=Could]{border-left-color:var(--could)}.card[data-t=Won\'t]{border-left-color:var(--wont)}.card[data-t=งาน]{border-left-color:var(--acc)}
+.card .id{font-size:12px;color:var(--mute);font-weight:600}
+.card .t{font-size:14px;font-weight:500;margin:2px 0 6px}
+.card .n{font-size:12px;color:var(--mute);margin:0 0 8px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);gap:6px}
+.sp{border:1px solid var(--line);border-radius:4px;padding:0 6px;color:var(--ink)}
+.card select{font:inherit;font-size:12px;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:4px;margin-top:8px;width:100%;padding:3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mute);margin:14px 0 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px;background:var(--surf)}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--col);font-weight:600}
+.pill{font-size:12px;font-weight:600}
+.dod{margin-top:22px;font-size:13px;color:var(--mute)}.dod b{color:var(--ink)}
+footer{max-width:1500px;margin:auto;padding:0 20px 30px;font-size:12px;color:var(--mute)}
+@media (max-width:700px){.board{grid-template-columns:repeat(5,82vw)}}
+.team{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.team button{font:inherit;font-size:13px;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:5px 12px 5px 6px;cursor:pointer;display:flex;align-items:center;gap:8px;text-align:left}
+.team button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.team small{display:block;font-size:11px;color:var(--mute);line-height:1.2}
+.team .all{padding-left:12px}
+.av{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:#fff;font-style:normal;font-size:12px;font-weight:600;flex:none}
+.who{display:flex;align-items:center;gap:6px}.who .av{width:20px;height:20px;font-size:10px}
+.sm{background:var(--col);color:var(--ink);border-color:var(--line)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div>
+      <h1>Scrum Board – CoC Pulse</h1>
+      <p class="sub">ระบบติดตามความคิดเห็นบนสื่อสังคมออนไลน์ · ทีม Delta Force · วิทยาลัยการคอมพิวเตอร์</p>
+    </div>
+    <div class="links">
+      <a href="https://www.figma.com/proto/0UviHkwhJymafDsA8qUs7B/Social-Media-Listening-System--Community-?node-id=0-1&amp;t=biQx2P73QiFaaK0E-1" target="_blank" rel="noopener">เปิดต้นแบบ Figma</a>
+      <button id="reset" type="button">รีเซ็ตบอร์ด</button>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="team" id="team" role="group" aria-label="กรองตามสมาชิก"></div>
+</header>
+<nav id="tabs" role="tablist" aria-label="เลือก Sprint"></nav>
+<main id="main"></main>
+<footer>ที่มา: แผนการบริหารโครงการ v1.0 (ธันวาคม 2569) หัวข้อ 4, 5 และ 8 · ลากการ์ดหรือใช้เมนูในการ์ดเพื่อย้ายสถานะ · สถานะที่ย้ายจะจำไว้เฉพาะในเบราว์เซอร์ของคุณ</footer>
+
+<script>
+const COLS=["To do","In progress","Review","Testing","Done"];
+const SM={D:"ธนโชติ",N:"โชติธนกฤต",U:"ธนกฤต",K:"คุณานนต์",P:"ลุตฟี"};
+const INI={D:"ธช",N:"โช",U:"ธก",K:"คุ",P:"ลุ"};
+const COL={K:"#0f5c8c",P:"#7a3e9d",D:"#2d6a4f",N:"#a15c00",U:"#006d77"};
+const ROLE={K:"Scrum Master",P:"Product Owner",D:"Dev: ข้อมูล/PDPA",N:"Dev: NLP",U:"Dev: แดชบอร์ด/UI"};
+// Scrum Master ประจำ Sprint: รายงานระบุเฉพาะ S1 คุณานนต์ แล้วหมุนเวียนไปธนโชติ และธนกฤต
+const SMR={0:"K",1:"D",2:"U"};
+let who="all";
+function renderTeam(){const t=document.getElementById("team");t.innerHTML="";
+ const a=document.createElement("button");a.className="all";a.textContent="ทุกคน";a.setAttribute("aria-pressed",who==="all");a.onclick=()=>{who="all";render()};t.appendChild(a);
+ Object.keys(SM).forEach(k=>{const b=document.createElement("button");b.setAttribute("aria-pressed",who===k);b.innerHTML=`<i class="av" style="background:${COL[k]}">${INI[k]}</i><span>${SM[k]}<small>${ROLE[k]}</small></span>`;b.onclick=()=>{who=who===k?"all":k;render()};t.appendChild(b)})}
+const R={
+R1:["แสดงจำนวนความคิดเห็นตามแหล่ง (วันนี้ + ย้อนหลัง 5 วัน)","Must",8,"U"],
+R2:["กราฟ 2 รูปแบบ: แนวโน้มและสัดส่วนตามแหล่ง","Must",5,"U"],
+R3:["คำที่ถูกพูดถึงบ่อยที่สุด 5 วันล่าสุด แยกตามแหล่ง","Must",8,"N"],
+R4:["เก็บโพสต์สาธารณะจาก X, YouTube, Facebook","Must",21,"D"],
+R5:["เก็บและวิเคราะห์อัตโนมัติอย่างน้อยวันละครั้ง","Must",5,"D"],
+R6:["จำแนกความรู้สึก บวก/กลาง/ลบ ไทยและอังกฤษ","Must",21,"N"],
+R7:["กำหนดบทบาทผู้ใช้ (Admin, Analyst, Viewer)","Must",8,"D"],
+R8:["ใช้งานได้บน Chrome, Edge, Firefox, Safari","Must",5,"U"],
+R9:["แดชบอร์ดพอดีกับมือถือและแท็บเล็ต","Must",8,"U"],
+R10:["PDPA: เฉพาะข้อมูลสาธารณะ แฮชตัวตน จำกัดระยะเก็บ","Must",13,"D"],
+R11:["แนวโน้มปริมาณและความรู้สึกตามเวลา","Must",5,"U"],
+R12:["กรองตามคำสำคัญ ช่วงเวลา แพลตฟอร์ม","Must",8,"U"],
+R13:["อีเมลแจ้งเตือนเมื่อการกล่าวถึงเปลี่ยนมาก","Should",8,"N"],
+R14:["ส่งออกสรุปเป็น PDF หรือ Excel","Could",5,"U"],
+R15:["บันทึกกิจกรรมของผู้ใช้","Should",5,"D"],
+R16:["เชื่อม Google Analytics / Power BI","Won't",13,""]
+};
+// sprint: [weeks, goal, milestone, items]; item = "R#|หมายเหตุ" or "งาน|ชื่อ|ผู้รับผิดชอบ|หมายเหตุ"
+const S=[
+["1–2","เริ่มต้นโครงการ ยื่นขอสิทธิ์แพลตฟอร์ม ออกแบบ PDPA วิจัยผู้ใช้","MS1 สัปดาห์ 2: ลงนามกฎบัตรและยื่นขอสิทธิ์ข้อมูล",["งาน|กฎบัตรโครงการและ Kick-off|K|","R10|เริ่ม DPIA","งาน|ยื่นขอสิทธิ์ X, YouTube, Meta|D|ใช้เวลาอนุมัตินาน ต้องเริ่มก่อน","งาน|วิจัยผู้ใช้ทีมประชาสัมพันธ์|U|"]],
+["3–4","สถาปัตยกรรม สคีมา Wireframe CI/CD","",["R5|วางฐานตัวตั้งเวลา","R9|ออกแบบเลย์เอาต์ responsive","งาน|สถาปัตยกรรมและสคีมาฐานข้อมูล|D|","งาน|Wireframe และ CI/CD|U|"]],
+["5–6","ตัวเชื่อม YouTube และ X; โครงแดชบอร์ด","MS2 สัปดาห์ 6: ตัดสินใจ Go/No-go การเข้าถึง Facebook และ X",["R4|ตัวเชื่อม YouTube และ X","R5|","R8|","งาน|โครงแดชบอร์ด|U|"]],
+["7–8","เริ่มตัวเชื่อม Facebook; แฮชและลบตามเวลา; เริ่มติดป้าย","",["R4|ตัวเชื่อม Facebook","R10|งานแฮชและลบตามเวลา","R2|","งาน|เริ่มติดป้าย Sentiment (≥1,500 ข้อความ)|N|อยู่บนเส้นทางวิกฤต","งาน|Release 1: ข้อมูลเข้า Staging|K|สิ้น Sprint 4"]],
+["9–10","ติดป้ายเสร็จ เทรนโมเดล API สรุปข้อมูล","MS3 สัปดาห์ 9: ตัวเชื่อม 3 แหล่งนำข้อมูลเข้า Staging",["R1|","R6|เทรนโมเดล","R11|","R12|","งาน|API สรุปข้อมูล|D|"]],
+["11–12","ความถี่คำ; RBAC; ปรับ responsive","",["R3|","R7|","R9|ปรับ responsive","R15|"]],
+["13–14","ประเมินโมเดล (F1 ≥ 80%); เริ่มแจ้งเตือน","MS4 สัปดาห์ 13: Sentiment F1 ≥ 80% บนชุดทดสอบไทย",["R6|ประเมินโมเดล","R13|เริ่มแจ้งเตือน","งาน|Release 2: Sentiment และแดชบอร์ด Beta|K|สิ้น Sprint 7"]],
+["15–16","แจ้งเตือน; รวมระบบและทดสอบระบบ; ส่งออกหากมีกำลัง","MS5 สัปดาห์ 15: ฟีเจอร์ครบ (Must และ Should)",["R13|","R14|ทำเมื่อมีกำลังเหลือ","งาน|รวมระบบและทดสอบระบบ|U|OWASP ZAP, ข้ามเบราว์เซอร์"]],
+["17–18","จบทดสอบระบบ; เริ่ม UAT และนำร่อง 2 สัปดาห์","MS6 สัปดาห์ 17: ผ่านทดสอบระบบ (ไม่มี Critical/High ค้าง)",["งาน|แก้ข้อบกพร่อง|U|","งาน|UAT กับผู้ใช้ ≥10 คน|P|","งาน|นำร่อง 2 สัปดาห์ (ความสดข้อมูล ≥95%)|D|"]],
+["19–20","ลงนาม UAT; ติดตั้งและอบรม","MS7 สัปดาห์ 19: ลงนาม UAT จบนำร่อง",["งาน|ลงนามรับรอง UAT|P|","งาน|ติดตั้งขึ้นระบบจริง|D|","งาน|คู่มือผู้ใช้ คู่มือผู้ดูแล และอบรม|U|","งาน|DPO ลงนาม DPIA ก่อนเปิดใช้|D|"]],
+["21–22","เปิดใช้งาน (สัปดาห์ 21); ส่งมอบและปิดโครงการ","MS8 สัปดาห์ 21: เปิดใช้งานจริง",["งาน|Release 3: เปิดใช้งาน|K|","งาน|ดูแลช่วงแรก|D|","งาน|ปิดโครงการและบทเรียนที่ได้รับ|K|"]],
+["23–24","สำรองเวลา / ดูแลช่วงแรก","MS9 สัปดาห์ 24: ปิดโครงการ",["งาน|สำรองเวลา: แก้งานค้างและดูแลระบบ|K|"]]
+];
+const KEY="coc-scrum-v1";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function cards(i){return S[i][3].map((s,j)=>{const p=s.split("|");let c;
+ if(p[0]==="งาน")c={id:"งาน",t:p[1],tag:"งาน",sp:"",o:p[2],n:p[3]||""};
+ else{const r=R[p[0]];c={id:p[0],t:r[0],tag:r[1],sp:r[2],o:r[3],n:p[1]||""}}
+ c.k=i+"-"+j;return c})}
+let cur=location.hash.match(/^#s(\d+)$/)?+RegExp.$1-1:0;if(!(cur>=0&&cur<S.length))cur=0;
+const tabs=document.getElementById("tabs"),main=document.getElementById("main");
+function renderTabs(){tabs.innerHTML="";S.forEach((s,i)=>{const b=document.createElement("button");b.textContent="Sprint "+(i+1);b.setAttribute("role","tab");b.setAttribute("aria-selected",cur===i);b.onclick=()=>{cur=i;location.hash="s"+(i+1);render()};tabs.appendChild(b)});
+ const b=document.createElement("button");b.textContent="Product Backlog";b.setAttribute("role","tab");b.setAttribute("aria-selected",cur===-1);b.onclick=()=>{cur=-1;location.hash="backlog";render()};tabs.appendChild(b)}
+function stats(){let tot=0,done=0,n=0,dn=0;S.forEach((s,i)=>cards(i).forEach(c=>{n++;if(st[c.k]==="Done")dn++}));
+ Object.values(R).forEach(r=>{if(r[1]!=="Won't")tot+=r[2]});
+ document.getElementById("stats").innerHTML=`<span>งานในขอบเขต <b>${tot} SP</b> (R1–R15)</span><span>Velocity แผน <b>16 SP / Sprint</b></span><span>Sprint <b>12 ครั้ง · 24 สัปดาห์</b></span><span>การ์ดเสร็จ <b>${dn}/${n}</b></span>`}
+function render(){renderTabs();stats();renderTeam();main.innerHTML="";
+ if(cur===-1)return backlog();
+ const [w,g,ms]=S[cur];
+ const gl=document.createElement("p");gl.className="goal";gl.innerHTML=`<b>เป้าหมาย Sprint ${cur+1} (สัปดาห์ ${w}):</b> ${g}${ms?`<span class="ms">${ms}</span>`:""}`;if(SMR[cur])gl.insertAdjacentHTML("beforeend",`<span class="ms sm" style="border-color:var(--line)">Scrum Master: ${SM[SMR[cur]]}</span>`);main.appendChild(gl);
+ const bd=document.createElement("div");bd.className="board";const cs=cards(cur).filter(c=>who==="all"||c.o===who);
+ COLS.forEach(col=>{const ln=document.createElement("div");ln.className="lane";const here=cs.filter(c=>(st[c.k]||"To do")===col);
+  ln.innerHTML=`<h2>${col}<span>${here.length}</span></h2>`;
+  ln.ondragover=e=>{e.preventDefault();ln.classList.add("over")};ln.ondragleave=()=>ln.classList.remove("over");
+  ln.ondrop=e=>{e.preventDefault();const k=e.dataTransfer.getData("text/plain");if(k){st[k]=col;save();render()}};
+  here.forEach(c=>ln.appendChild(card(c)));bd.appendChild(ln)});
+ main.appendChild(bd);
+ main.insertAdjacentHTML("beforeend",`<div class="legend"><span><i style="background:var(--must)"></i>Must</span><span><i style="background:var(--should)"></i>Should</span><span><i style="background:var(--could)"></i>Could</span><span><i style="background:var(--acc)"></i>งานโครงการ/งานทางเทคนิค</span><span>ผู้รับผิดชอบเป็นข้อเสนอจากบทบาทของสมาชิกใน Sprint 1 ปรับได้</span></div>
+ <p class="dod"><b>Definition of Done:</b> ผ่าน Acceptance Criteria และ PO ยอมรับ · โค้ดผ่านการตรวจโดยเพื่อนและ CI · Unit test ถึงเป้า ≥ 80% · ไม่มีข้อบกพร่อง Critical/High ค้าง · ตรวจ PDPA หากแตะข้อมูลส่วนบุคคล · ใช้ได้บนเบราว์เซอร์และความกว้างที่รองรับ · ติดตั้งบน Staging แล้ว</p>`)}
+function card(c){const d=document.createElement("div");d.className="card";d.draggable=true;d.dataset.t=c.tag;
+ d.innerHTML=`<div class="id">${c.id==="งาน"?"งาน":c.id+" · "+c.tag}</div><div class="t"></div>${c.n?'<p class="n"></p>':""}<div class="meta"><span class="who">${c.o?`<i class="av" style="background:${COL[c.o]}">${INI[c.o]}</i>${SM[c.o]}`:"–"}</span>${c.sp?`<span class="sp">${c.sp} SP</span>`:""}</div><select aria-label="ย้ายสถานะ">${COLS.map(x=>`<option${x===(st[c.k]||"To do")?" selected":""}>${x}</option>`).join("")}</select>`;
+ d.querySelector(".t").textContent=c.t;if(c.n)d.querySelector(".n").textContent=c.n;
+ d.ondragstart=e=>{e.dataTransfer.setData("text/plain",c.k);d.classList.add("dragging")};d.ondragend=()=>d.classList.remove("dragging");
+ d.querySelector("select").onchange=e=>{st[c.k]=e.target.value;save();render()};return d}
+function backlog(){const rows=Object.entries(R).map(([k,r])=>{const sp=S.map((s,i)=>s[3].some(x=>x.split("|")[0]===k)?"S"+(i+1):null).filter(Boolean);
+ return `<tr><td><b>${k}</b></td><td>${r[0]}</td><td class="pill" style="color:var(--${r[1].toLowerCase().replace("'","")})">${r[1]}</td><td>${r[2]}</td><td>${sp.join(", ")||"ไม่วางแผน"}</td></tr>`}).join("");
+ main.innerHTML=`<p class="goal"><b>Product Backlog</b> 16 รายการ · รวมในขอบเขต 133 SP (R1–R15) · R16 (13 SP) ตัดออกไปทำระยะถัดไป</p><div class="wrap"><table><thead><tr><th>รหัส</th><th>User Story (ย่อ)</th><th>MoSCoW</th><th>SP</th><th>Sprint ที่วางแผน</th></tr></thead><tbody>${rows}</tbody></table></div>`}
+document.getElementById("reset").onclick=()=>{st={};save();render()};
+addEventListener("hashchange",()=>{const m=location.hash.match(/^#s(\d+)$/);if(m&&+m[1]>=1&&+m[1]<=S.length)cur=+m[1]-1;else if(location.hash==="#backlog")cur=-1;else return;render()});
+if(location.hash==="#backlog")cur=-1;
+render();
+</script>
+</body>
+</html>
